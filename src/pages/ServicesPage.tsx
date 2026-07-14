@@ -86,7 +86,7 @@ export default function ServicesPage() {
   return (
     <div className="services-page">
       <section className="services-hero services-hero--moving">
-        <MovingBackground overlayOpacity={0.4} videoSrc="/assets/hero-bg.mp4">
+        <MovingBackground overlayOpacity={0.4}>
           <div className="services-hero-content">
             <span className="services-label services-label--stagger">What we offer</span>
             <h1 className="services-title services-title--stagger"><em>Our</em> Services</h1>

@@ -10,7 +10,7 @@ export default function HomePage() {
   return (
     <div className="home-page">
       <section className="hero hero--moving">
-        <MovingBackground videoSrc="/assets/hero-bg.mp4">
+        <MovingBackground>
           <div className="hero-content">
             <h1 className="hero-title hero-title--stagger">
               <em>Digital</em> solutions for people and their businesses
@@ -78,7 +78,7 @@ export default function HomePage() {
             <article className="values-item">
               <h3 className="values-item__title">Accurate & detail-oriented</h3>
               <p className="values-item__text">
-                We pay close attention to detail and get things right the first time. Clean code, thorough testing, and rigorous QA mean your product works reliably. No surprises.
+                We pay close attention to detail and deliver carefully tested work. Clean code, thorough testing, and rigorous QA mean your product works reliably when it goes live.
               </p>
             </article>
             <article className="values-item">

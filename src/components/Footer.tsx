@@ -1,5 +1,11 @@
 import { Link } from "react-router-dom";
 import { Mail, Phone, MapPin } from "lucide-react";
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_HREF,
+  WHATSAPP_HREF,
+} from "../constants/contact";
 
 export default function Footer() {
   return (
@@ -11,7 +17,7 @@ export default function Footer() {
             <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#47BA74]/10 text-[#47BA74] font-bold">
               <img src="/jamaica.png" alt="Jamaica Flag" className="h-8" />
             </div>
-            <img src="/assets/logo.png" alt="DotClass Logo" className="h-6" />
+            <img src="/dotclasslogo.svg" alt="DotClass Logo" className="h-6" />
           </div>
           <p className="text-sm text-gray-500 max-w-xs mt-2 leading-relaxed">
             We transform companies digitally. From websites and apps to automation, maintenance, and QA.
@@ -39,15 +45,26 @@ export default function Footer() {
               <span>123 Tech Hub Avenue<br />Kingston, Jamaica</span>
             </li>
             <li className="flex items-center gap-3 text-sm text-gray-500">
-              <a href="tel:+18765550198" className="hover:text-[#47BA74] transition flex items-center gap-3">
+              <a href={CONTACT_PHONE_HREF} className="hover:text-[#47BA74] transition flex items-center gap-3">
                 <Phone size={18} className="text-[#47BA74] flex-shrink-0" />
-                <span>+1 (876) 555-0198</span>
+                <span>{CONTACT_PHONE_DISPLAY}</span>
               </a>
             </li>
             <li className="flex items-center gap-3 text-sm text-gray-500">
-              <a href="mailto:contact@dotclass.io" className="hover:text-[#47BA74] transition flex items-center gap-3">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#47BA74] transition flex items-center gap-3">
                 <Mail size={18} className="text-[#47BA74] flex-shrink-0" />
-                <span>contact@dotclass.io</span>
+                <span>{CONTACT_EMAIL}</span>
+              </a>
+            </li>
+            <li className="flex items-center gap-3 text-sm text-gray-500">
+              <a
+                href={WHATSAPP_HREF}
+                rel="noopener noreferrer"
+                target="_blank"
+                className="hover:text-[#47BA74] transition flex items-center gap-3"
+              >
+                <Phone size={18} className="text-[#47BA74] flex-shrink-0" />
+                <span>WhatsApp</span>
               </a>
             </li>
           </ul>

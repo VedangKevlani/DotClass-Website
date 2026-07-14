@@ -84,7 +84,7 @@ export default function EliteNavbar() {
             </motion.div>
 
             <span className="font-semibold tracking-tight text-lg">
-              <img src="/assets/logo.png" alt="DotClass Logo" className="h-10" />
+              <img src="/dotclasslogo.svg" alt="DotClass Logo" className="h-10" />
             </span>
           </div>
 

@@ -372,7 +372,7 @@ Contact: ${contact}
 
 ${message}`
   );
-  return `https://wa.me/18768553715?text=${text}`;
+  return `https://wa.me/18763588661?text=${text}`;
 }
 
 /* --------------------------------------------------

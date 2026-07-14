@@ -1,5 +1,21 @@
 # React + TypeScript + Vite
 
+## DotClass production hosting
+
+The production website is built to `dist` and configured for Firebase Hosting
+only. Vite emits `dist/.vite/manifest.json` as the authority for hashed,
+immutable assets. The canonical origin is `https://www.dotclassja.com`.
+
+Deployment must be a reviewed, manual operator action. Before deployment,
+confirm the selected Firebase project is on the no-cost Spark plan, verify
+billing is disabled, review current Hosting storage and data-transfer usage,
+and stop if the console shows a quota warning. Do not enable billable services
+or deploy from automation.
+
+Follow the complete build, Spark-plan, quota, manual deployment, verification,
+rollback, client-only SEO, and soft-404 procedure in
+[the Firebase production runbook](docs/FIREBASE-PRODUCTION-RUNBOOK.md).
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
