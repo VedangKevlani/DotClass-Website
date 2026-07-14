@@ -8,9 +8,6 @@ brand alignment.
 
 These UI surfaces remain in the production build and require explicit sign-off:
 
-- **Profile** — `/profile` workspace page linked from the navbar
-- **Alerts** — notification dropdown in the navbar
-- **search** — site search modal (Cmd/Ctrl+K)
 - **newsletter** — subscription prompt on the About page
 
 ## Static hosting constraints

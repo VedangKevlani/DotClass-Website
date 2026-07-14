@@ -108,8 +108,13 @@ describe("complete built Firebase artifact contract", () => {
   });
 
   it("keeps stable public assets outside immutable dist/assets", () => {
-    expect(exists("dist/dotclasslogo.svg")).toBe(true);
-    expect(exists("dist/assets/dotclasslogo.svg")).toBe(false);
+    expect(exists("dist/dotclass-icon.svg")).toBe(true);
+    expect(exists("dist/dotclass-icon.png")).toBe(true);
+    expect(exists("dist/dotclass-logo.svg")).toBe(true);
+    expect(exists("dist/dotclass-logo.png")).toBe(true);
+    expect(exists("dist/dotclasslogo.svg")).toBe(false);
+    expect(exists("dist/assets/dotclass-icon.svg")).toBe(false);
+    expect(exists("dist/assets/dotclass-logo.svg")).toBe(false);
   });
 
   it("keeps the entire uncompressed Firebase dist below 2,000,000 bytes", () => {

@@ -22,7 +22,7 @@ export default function Navbar() {
           </div>
 
           <span className="font-semibold text-lg tracking-tight">
-            <img src="dotclasslogo.png" alt="DotClass Logo" className="h-6" />
+            <img src="/dotclass-logo.svg" alt="DotClass Logo" className="h-6" />
             {/* <h2>Technology Solutions</h2> */}
           </span>
         </div>

@@ -47,11 +47,11 @@
   inset: 0;
   background: linear-gradient(
     135deg,
-    var(--green-light) 0%,
-    rgba(224, 234, 219, 0.85) 25%,
-    rgba(255, 255, 255, 0.9) 50%,
-    rgba(71, 186, 116, 0.12) 75%,
-    var(--green-light) 100%
+    #0f1f15 0%,
+    #1a2e21 22%,
+    #1d3b26 45%,
+    #243d2e 68%,
+    #1a2e21 100%
   );
   background-size: 400% 400%;
   animation: moving-bg-gradient 25s ease-in-out infinite;
@@ -74,7 +74,7 @@
 .moving-bg__blob--1 {
   width: min(60vw, 520px);
   height: min(60vw, 520px);
-  background: var(--green-primary);
+  background: rgba(71, 186, 116, 0.45);
   top: -15%;
   left: -10%;
   animation: moving-bg-float-1 28s ease-in-out infinite;
@@ -83,7 +83,7 @@
 .moving-bg__blob--2 {
   width: min(45vw, 380px);
   height: min(45vw, 380px);
-  background: rgba(71, 186, 116, 0.35);
+  background: rgba(62, 166, 100, 0.3);
   top: 35%;
   right: -8%;
   animation: moving-bg-float-2 22s ease-in-out infinite 3s;
@@ -92,7 +92,7 @@
 .moving-bg__blob--3 {
   width: min(40vw, 320px);
   height: min(40vw, 320px);
-  background: rgba(242, 129, 60, 0.2);
+  background: rgba(71, 186, 116, 0.22);
   bottom: -10%;
   left: 25%;
   animation: moving-bg-float-3 26s ease-in-out infinite 6s;
@@ -101,7 +101,7 @@
 .moving-bg__blob--4 {
   width: min(35vw, 280px);
   height: min(35vw, 280px);
-  background: rgba(123, 139, 130, 0.25);
+  background: rgba(36, 61, 46, 0.55);
   top: 60%;
   left: 60%;
   animation: moving-bg-float-4 24s ease-in-out infinite 2s;
@@ -132,23 +132,49 @@
 .moving-bg__noise {
   position: absolute;
   inset: 0;
-  opacity: 0.03;
+  opacity: 0.05;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   pointer-events: none;
 }
 
-/* Overlay for readability (like Origin hero) */
+/* Soft grid for a polished digital feel */
+.moving-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(71, 186, 116, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(71, 186, 116, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, black 20%, transparent 78%);
+  pointer-events: none;
+}
+
+/* Overlay for readability */
 .moving-bg__overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: var(--black);
   pointer-events: none;
 }
 
-.moving-bg__overlay--light { opacity: 0.25; }
-.moving-bg__overlay--medium { opacity: 0.4; }
-.moving-bg__overlay--dark { opacity: 0.55; }
+.moving-bg__overlay--light {
+  background:
+    radial-gradient(ellipse 70% 60% at 80% 20%, rgba(71, 186, 116, 0.18), transparent 65%),
+    linear-gradient(160deg, rgba(15, 31, 21, 0.45) 0%, rgba(26, 28, 27, 0.28) 100%);
+}
+
+.moving-bg__overlay--medium {
+  background:
+    radial-gradient(ellipse 65% 55% at 75% 15%, rgba(71, 186, 116, 0.22), transparent 68%),
+    radial-gradient(ellipse 50% 45% at 15% 85%, rgba(62, 166, 100, 0.14), transparent 70%),
+    linear-gradient(160deg, rgba(15, 31, 21, 0.55) 0%, rgba(26, 46, 33, 0.72) 55%, rgba(26, 28, 27, 0.65) 100%);
+}
+
+.moving-bg__overlay--dark {
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 10%, rgba(71, 186, 116, 0.15), transparent 70%),
+    linear-gradient(160deg, rgba(10, 20, 14, 0.82) 0%, rgba(26, 28, 27, 0.88) 100%);
+}
 
 .moving-bg__content {
   position: relative;

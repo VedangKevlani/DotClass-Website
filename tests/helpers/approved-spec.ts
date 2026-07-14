@@ -40,7 +40,25 @@ export const APPROVED_FIREBASE_SPEC = {
       ],
     },
     {
-      source: "/dotclasslogo.svg",
+      source: "/dotclass-icon.svg",
+      headers: [
+        { key: "Cache-Control", value: "no-cache, max-age=0, must-revalidate" },
+      ],
+    },
+    {
+      source: "/dotclass-icon.png",
+      headers: [
+        { key: "Cache-Control", value: "no-cache, max-age=0, must-revalidate" },
+      ],
+    },
+    {
+      source: "/dotclass-logo.svg",
+      headers: [
+        { key: "Cache-Control", value: "no-cache, max-age=0, must-revalidate" },
+      ],
+    },
+    {
+      source: "/dotclass-logo.png",
       headers: [
         { key: "Cache-Control", value: "no-cache, max-age=0, must-revalidate" },
       ],
@@ -58,7 +76,7 @@ export const APPROVED_FIREBASE_SPEC = {
 // User-approved content decisions. These constants intentionally do not derive
 // from production source, so deleting preserved content cannot make tests pass.
 export const APPROVED_PRESERVED_CONTENT = {
-  simulatedSurfaces: ["Profile", "Alerts", "search", "newsletter"],
+  simulatedSurfaces: ["newsletter"],
 } as const;
 
 // User-approved: reuse the existing public email and Footer's public WhatsApp

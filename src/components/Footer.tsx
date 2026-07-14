@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
@@ -17,7 +17,7 @@ export default function Footer() {
             <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#47BA74]/10 text-[#47BA74] font-bold">
               <img src="/jamaica.png" alt="Jamaica Flag" className="h-8" />
             </div>
-            <img src="/dotclasslogo.svg" alt="DotClass Logo" className="h-6" />
+            <img src="/dotclass-logo.svg" alt="DotClass Logo" className="h-6" />
           </div>
           <p className="text-sm text-gray-500 max-w-xs mt-2 leading-relaxed">
             We transform companies digitally. From websites and apps to automation, maintenance, and QA.
@@ -40,10 +40,6 @@ export default function Footer() {
         <div className="flex flex-col gap-4">
           <h3 className="font-semibold text-gray-900 mb-2">Contact</h3>
           <ul className="flex flex-col gap-3">
-            <li className="flex items-start gap-3 text-sm text-gray-500">
-              <MapPin size={18} className="text-[#47BA74] flex-shrink-0 mt-0.5" />
-              <span>123 Tech Hub Avenue<br />Kingston, Jamaica</span>
-            </li>
             <li className="flex items-center gap-3 text-sm text-gray-500">
               <a href={CONTACT_PHONE_HREF} className="hover:text-[#47BA74] transition flex items-center gap-3">
                 <Phone size={18} className="text-[#47BA74] flex-shrink-0" />

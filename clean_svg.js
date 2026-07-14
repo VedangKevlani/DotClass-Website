@@ -1,7 +1,7 @@
 import fs from 'fs';
 
 try {
-  let svg = fs.readFileSync('public/dotclasslogo.svg', 'utf8');
+  let svg = fs.readFileSync('public/dotclass-logo.svg', 'utf8');
   
   const badColors = ['FEFEFE', 'FDFDFD', 'FAFCFB', 'F8FBFA', 'FCFDFD', 'EEF7F2', 'EAF5EE', 'D9ECE1', 'ECEFED', 'F3F8F5'];
   
@@ -22,7 +22,7 @@ try {
     filtered.push(line);
   }
   
-  fs.writeFileSync('public/dotclasslogo.svg', filtered.join('\n'));
+  fs.writeFileSync('public/dotclass-logo.svg', filtered.join('\n'));
   console.log('SVG Cleaned successfully');
 } catch (e) {
   console.error(e);

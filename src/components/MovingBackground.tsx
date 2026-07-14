@@ -35,6 +35,7 @@ export default function MovingBackground({
         <div className="moving-bg__blob moving-bg__blob--3" />
         <div className="moving-bg__blob moving-bg__blob--4" />
         <div className="moving-bg__noise" />
+        <div className="moving-bg__grid" />
       </div>
 
       {/* Video layer: slow, high-quality loop (like w-background-video) */}

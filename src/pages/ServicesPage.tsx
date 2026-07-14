@@ -58,7 +58,7 @@ export default function ServicesPage() {
     const rect = el.getBoundingClientRect()
     const x = e.clientX - rect.left
     const mid = rect.width / 2
-    directionRef.current = x < mid ? 1 : -1
+    directionRef.current = x < mid ? -1 : 1
   }
 
   const handleMouseLeave = () => {

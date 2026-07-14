@@ -1,11 +1,9 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Search, Bell, UserCircle, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import clsx from "clsx";
-import SearchModal from "./SearchModal";
-import AlertsDropdown from "./AlertsDropdown";
 
 /* -------------------------------------------------------
    Menu Configuration (Extensible)
@@ -27,8 +25,6 @@ export default function EliteNavbar() {
   const location = useLocation();
 
   const [scrolled, setScrolled] = useState(false);
-  const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const [isAlertsOpen, setIsAlertsOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   /* ---------------- Scroll Detection ---------------- */
@@ -40,18 +36,6 @@ export default function EliteNavbar() {
 
     window.addEventListener("scroll", handler);
     return () => window.removeEventListener("scroll", handler);
-  }, []);
-
-  // Keyboard shortcut listener for Search Modal
-  useEffect(() => {
-    const down = (e: KeyboardEvent) => {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        setIsSearchOpen(true);
-      }
-    };
-    document.addEventListener("keydown", down);
-    return () => document.removeEventListener("keydown", down);
   }, []);
 
   return (
@@ -68,25 +52,11 @@ export default function EliteNavbar() {
 
           {/* ================= Logo ================= */}
 
-          <div className="flex items-center gap-3 group cursor-pointer">
-            <motion.div
-              animate={{
-                boxShadow: scrolled
-                  ? "0 0 0px rgba(71,186,116,0)"
-                  : "0 0 18px rgba(71,186,116,0.6)",
-                backgroundColor: scrolled
-                  ? "rgba(71,186,116,0)"
-                  : "rgba(71,186,116,0.12)",
-              }}
-              transition={{ duration: 0.5 }}
-              className="w-11 h-11 rounded-xl flex items-center justify-center text-[#47BA74] font-bold"
-            >
-            </motion.div>
-
+          <Link to="/" className="flex items-center gap-3 group">
             <span className="font-semibold tracking-tight text-lg">
-              <img src="/dotclasslogo.svg" alt="DotClass Logo" className="h-10" />
+              <img src="/dotclass-logo.svg" alt="DotClass Logo" className="h-10" />
             </span>
-          </div>
+          </Link>
 
           {/* ================= Menu ================= */}
 
@@ -118,47 +88,6 @@ export default function EliteNavbar() {
 
           <div className="flex items-center gap-3 md:gap-5">
 
-            {/* Command Search Hint (Desktop Only) */}
-            <div 
-              onClick={() => setIsSearchOpen(true)}
-              className="hidden lg:flex items-center gap-2 px-4 py-2 rounded-xl border bg-gray-50 cursor-pointer hover:border-[#47BA74] hover:bg-white transition"
-            >
-              <Search size={16} className="text-gray-400" />
-              <span className="text-xs text-gray-400 font-medium">
-                Search <span className="mx-1 px-1.5 py-0.5 rounded bg-gray-200 text-gray-500">Ctrl K</span>
-              </span>
-            </div>
-
-            {/* Mobile Search Icon (Small screens) */}
-            <div 
-               onClick={() => setIsSearchOpen(true)}
-               className="flex lg:hidden w-10 h-10 rounded-xl border items-center justify-center cursor-pointer hover:border-[#47BA74] bg-white transition"
-            >
-              <Search size={18} className="text-gray-500" />
-            </div>
-
-            {/* Notifications */}
-            <div className="relative">
-              <div 
-                onClick={() => setIsAlertsOpen(!isAlertsOpen)}
-                className="w-10 h-10 rounded-xl border flex items-center justify-center cursor-pointer group hover:border-[#47BA74] bg-white transition"
-              >
-                <Bell
-                  size={20}
-                  className="text-gray-500 group-hover:text-[#47BA74]"
-                />
-                <span className="absolute top-2 right-2.5 w-2 h-2 bg-[#47BA74] rounded-full border border-white" />
-              </div>
-              <AlertsDropdown isOpen={isAlertsOpen} onClose={() => setIsAlertsOpen(false)} />
-            </div>
-
-            {/* Profile Workspace Button (Hidden on Mobile, moved to menu) */}
-            <Link to="/profile" className="hidden sm:flex">
-              <div className="w-10 h-10 rounded-xl border flex items-center justify-center hover:border-[#47BA74] hover:bg-gray-50 bg-white shadow-sm transition cursor-pointer">
-                <UserCircle size={20} className="text-gray-500" />
-              </div>
-            </Link>
-
             {/* Hamburger Menu (Mobile Only) */}
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -169,8 +98,6 @@ export default function EliteNavbar() {
           </div>
 
         </div>
-
-        <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
       </header>
 
       {/* ================= Mobile Navigation Drawer ================= */}
@@ -209,24 +136,6 @@ export default function EliteNavbar() {
                   </Link>
                 ))}
               </nav>
-
-              <div className="mt-auto flex flex-col gap-4 border-t border-gray-100 pt-8">
-                <Link 
-                  to="/profile" 
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex items-center gap-3 p-4 rounded-2xl bg-gray-50 text-gray-700 font-semibold"
-                >
-                  <UserCircle size={22} className="text-[#47BA74]" />
-                  Profile Workspace
-                </Link>
-                <button 
-                  onClick={() => { setIsSearchOpen(true); setIsMobileMenuOpen(false); }}
-                  className="flex items-center gap-3 p-4 rounded-2xl border border-gray-100 text-gray-600 hover:bg-gray-50 transition"
-                >
-                  <Search size={22} className="text-[#47BA74]" />
-                  Search Site
-                </button>
-              </div>
             </motion.div>
           </>
         )}

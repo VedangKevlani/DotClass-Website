@@ -59,7 +59,34 @@
         ]
       },
       {
-        "source": "/dotclasslogo.svg",
+        "source": "/dotclass-icon.svg",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/dotclass-icon.png",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/dotclass-logo.svg",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "/dotclass-logo.png",
         "headers": [
           {
             "key": "Cache-Control",
